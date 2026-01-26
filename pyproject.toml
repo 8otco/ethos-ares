@@ -46,4 +46,4 @@ ethos_train = "ethos.train.run_training:main"
 ethos_infer = "ethos.inference.run_inference:main"
 
 [tool.setuptools.package-data]
-ethos = ["tokenize/maps/*.csv.gz"]
+ethos = ["tokenize/maps/*.csv.gz", "configs/*.yaml", "configs/**/*.yaml"]
