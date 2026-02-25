@@ -51,6 +51,8 @@ def main(cfg: DictConfig):
         + f" Number of repetitions: {cfg.rep_num}"
     )
     result_dir = Path(cfg.output_dir + subset_suffix)
+    if cfg.offset is not None:
+        result_dir = result_dir.with_name(f"{result_dir.name}_offset{cfg.offset}")
 
     if cfg.temperature != 1.0:
         result_dir = result_dir.with_name(f"{result_dir.name}_temp{cfg.temperature}")
@@ -65,7 +67,9 @@ def main(cfg: DictConfig):
     logger.info(f"Results will be saved to '{result_dir}'")
 
     np.random.seed(cfg.seed)
-    indices = np.random.choice(np.arange(len(dataset)), n_samples, replace=False)
+    all_indices = np.random.permutation(len(dataset))
+    offset = cfg.offset if cfg.offset is not None else 0
+    indices = all_indices[offset : offset + n_samples]
     chunk_num = n_samples // cfg.chunksize
     subsets = [subset_indices for subset_indices in np.array_split(indices, chunk_num)]
 
