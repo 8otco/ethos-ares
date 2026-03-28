@@ -66,4 +66,4 @@ transformers==4.48.2
 typing-extensions==4.12.2
 urllib3==2.3.0
 wandb==0.19.6
-wheel==0.45.1
+wheel==0.46.2
